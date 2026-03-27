@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Youssouf Bah</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts : Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F5F0E8',
+            charcoal: '#1A1A2E',
+            ink: '#16213E',
+            accent: '#E8B86D',
+            muted: '#8892A4',
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.8s ease forwards',
+            'fade-in': 'fadeIn 1s ease forwards',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background-color: #1A1A2E; color: #F5F0E8; }
+
+    /* ---- Grain texture overlay ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ---- Nav link hover ---- */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: #E8B86D;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ---- Section fade-in on scroll ---- */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---- Skill bar ---- */
+    .skill-bar { height: 4px; background: #2A2A4A; border-radius: 99px; overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, #E8B86D, #F5C888); border-radius: 99px; width: 0; transition: width 1.2s ease; }
+
+    /* ---- Card hover ---- */
+    .project-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+
+    /* ---- Scrollbar ---- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1A1A2E; }
+    ::-webkit-scrollbar-thumb { background: #E8B86D; border-radius: 99px; }
+
+    /* ---- Mobile menu ---- */
+    #mobile-menu { transition: max-height 0.4s ease, opacity 0.4s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+    /* ---- Hero diagonal ---- */
+    .hero-diagonal {
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    }
+
+    /* ---- Accent line ---- */
+    .accent-line {
+      display: inline-block;
+      width: 48px; height: 2px;
+      background: #E8B86D;
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+  </style>
+</head>
+
+<body class="font-body">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#hero" class="font-display text-xl text-cream">
+        <span class="text-accent">&lt;</span>Bah<span class="text-accent">/&gt;</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+        <a href="#about"       class="nav-link hover:text-cream transition">À propos</a>
+        <a href="#formation"   class="nav-link hover:text-cream transition">Formation</a>
+        <a href="#experience"  class="nav-link hover:text-cream transition">Expérience</a>
+        <a href="#skills"      class="nav-link hover:text-cream transition">Compétences</a>
+        <a href="#projects"    class="nav-link hover:text-cream transition">Projets</a>
+        <a href="#contact"     class="nav-link hover:text-cream transition">Contact</a>
+      </nav>
+
+      <!-- CTA desktop -->
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 border border-accent text-accent text-sm px-4 py-2 rounded hover:bg-accent hover:text-charcoal transition font-medium">
+        Me contacter
+      </a>
+
+      <!-- Burger mobile -->
+      <button id="burger" class="md:hidden text-cream text-2xl focus:outline-none">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden bg-ink px-6 pb-4">
+      <nav class="flex flex-col gap-4 text-sm font-medium text-muted pt-2">
+        <a href="#about"      class="hover:text-accent transition" onclick="closeMenu()">À propos</a>
+        <a href="#formation"  class="hover:text-accent transition" onclick="closeMenu()">Formation</a>
+        <a href="#experience" class="hover:text-accent transition" onclick="closeMenu()">Expérience</a>
+        <a href="#skills"     class="hover:text-accent transition" onclick="closeMenu()">Compétences</a>
+        <a href="#projects"   class="hover:text-accent transition" onclick="closeMenu()">Projets</a>
+        <a href="#contact"    class="hover:text-accent transition" onclick="closeMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero" class="hero-diagonal relative min-h-screen flex items-center justify-center overflow-hidden bg-charcoal">
+
+    <!-- Background glow -->
+    <div class="absolute top-1/4 left-1/3 w-96 h-96 rounded-full bg-accent opacity-5 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-blue-500 opacity-5 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-32 grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- Text -->
+      <div class="animate-fade-in-up">
+        <p class="text-accent text-sm tracking-widest uppercase mb-4 font-medium">Bienvenue sur mon portfolio</p>
+        <h1 class="font-display text-5xl md:text-7xl text-cream leading-tight mb-6">
+        <br/><em class="text-accent not-italic">Youssouf</em><br/>Bah
+        </h1>
+        <p class="text-muted text-lg leading-relaxed mb-8 max-w-md">
+          Développeur  passionné par la création d'expériences numériques belles et fonctionnelles.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#projects" class="bg-accent text-charcoal font-semibold px-6 py-3 rounded hover:brightness-110 transition text-sm">
+            Voir mes projets
+          </a>
+          <a href="#contact" class="border border-cream/30 text-cream px-6 py-3 rounded hover:border-accent hover:text-accent transition text-sm">
+            Me contacter
+          </a>
+        </div>
+      </div>
+
+      <!-- Avatar / Visual -->
+      <div class="hidden md:flex justify-center animate-fade-in">
+        <div class="relative">
+          <!-- Cadre décoratif -->
+          <div class="absolute -inset-4 border border-accent/20 rounded-2xl rotate-3"></div>
+          <div class="absolute -inset-4 border border-accent/10 rounded-2xl -rotate-3"></div>
+          <!-- Photo placeholder -->
+          <div class="w-72 h-80 rounded-2xl bg-ink flex items-center justify-center border border-white/10 overflow-hidden">
+            <!-- Remplacez ceci par votre vraie photo : <img src="photo.jpg" alt="Ma photo" class="w-full h-full object-cover" /> -->
+             <img src="pictures.png"alt="Ma photo" class="w-full h-full object-cover" />
+            <div class="text-center text-muted">
+              <i class="fas fa-user text-6xl mb-3 text-accent/40"></i>
+              <p class="text-xs"></p>
+            </div>
+          </div>
+          <!-- Badge flottant -->
+          <div class="absolute -bottom-4 -right-4 bg-accent text-charcoal text-xs font-bold px-3 py-2 rounded-lg shadow-lg">
+            Disponible
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted text-xs flex flex-col items-center gap-2 animate-bounce">
+      <span class="tracking-widest uppercase text-[10px]">Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+
+  <!-- ===================== A PROPOS ===================== -->
+  <section id="about" class="py-24 bg-ink">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <div class="reveal grid md:grid-cols-2 gap-16 items-center">
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-6">
+          <div class="bg-charcoal rounded-2xl p-6 border border-white/5">
+            <p class="font-display text-4xl text-accent font-bold">2+</p>
+            <p class="text-muted text-sm mt-1">Années d'expérience</p>
+          </div>
+          <div class="bg-charcoal rounded-2xl p-6 border border-white/5">
+            <p class="font-display text-4xl text-accent font-bold">10+</p>
+            <p class="text-muted text-sm mt-1">Projets réalisés</p>
+          </div>
+          <div class="bg-charcoal rounded-2xl p-6 border border-white/5">
+            <p class="font-display text-4xl text-accent font-bold">5+</p>
+            <p class="text-muted text-sm mt-1">Technologies maîtrisées</p>
+          </div>
+          <div class="bg-charcoal rounded-2xl p-6 border border-white/5">
+            <p class="font-display text-4xl text-accent font-bold">100%</p>
+            <p class="text-muted text-sm mt-1">Passion et créativité</p>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div>
+          <p class="text-accent text-sm tracking-widest uppercase mb-3">
+            <span class="accent-line"></span>À propos
+          </p>
+          <h2 class="font-display text-4xl text-cream mb-6">Qui suis-je ?</h2>
+          <p class="text-muted leading-relaxed mb-4">
+            Je suis <strong class="text-cream">Youssouf Bah</strong>, étudiant en développement web à UNIPRO Dakar. Passionné par le design et le code, je crée des interfaces web modernes, accessibles et performantes.
+          </p>
+          <p class="text-muted leading-relaxed mb-6">
+            Mon objectif : transformer des idées en expériences digitales mémorables. J'aime allier esthétique et technique pour livrer des projets de qualité.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="border border-accent/30 text-accent text-xs px-3 py-1 rounded-full">Orienté détails</span>
+            <span class="border border-accent/30 text-accent text-xs px-3 py-1 rounded-full">Curieux</span>
+            <span class="border border-accent/30 text-accent text-xs px-3 py-1 rounded-full">Collaboratif</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== FORMATION ===================== -->
+  <section id="formation" class="py-24 bg-charcoal">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <p class="text-accent text-sm tracking-widest uppercase mb-3"><span class="accent-line"></span>Mon parcours</p>
+        <h2 class="font-display text-4xl text-cream">Formation</h2>
+      </div>
+
+      <!-- Timeline -->
+      <div class="relative reveal">
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-accent/20 md:-translate-x-px"></div>
+
+        <!-- Item 1 -->
+        <div class="relative flex flex-col md:flex-row md:justify-end mb-12 md:pr-8 pl-14 md:pl-0 md:w-1/2">
+          <div class="absolute left-0 md:left-auto md:right-0 top-1 w-8 h-8 rounded-full bg-accent flex items-center justify-center text-charcoal text-sm font-bold md:translate-x-4">
+            <i class="fas fa-graduation-cap text-xs"></i>
+          </div>
+          <div class="bg-ink rounded-2xl p-6 border border-white/5 max-w-sm w-full">
+            <span class="text-accent text-xs font-medium tracking-wide">2024 – 2026</span>
+            <h3 class="text-cream font-semibold mt-1">Développement Web Frontend</h3>
+            <p class="text-muted text-sm">UNIPRO – Dakar, Sénégal</p>
+            <p class="text-muted text-xs mt-2 leading-relaxed">Formation en alternance spécialisée HTML, CSS, Tailwind, JavaScript et bonnes pratiques.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="relative flex flex-col md:flex-row md:ml-auto mb-12 md:pl-8 pl-14 md:w-1/2">
+          <div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-accent/30 border border-accent flex items-center justify-center text-accent text-sm">
+            <i class="fas fa-school text-xs"></i>
+          </div>
+          <div class="bg-ink rounded-2xl p-6 border border-white/5 max-w-sm w-full">
+            <span class="text-accent text-xs font-medium tracking-wide">2021 – 2024</span>
+            <h3 class="text-cream font-semibold mt-1">Baccalauréat – Série L</h3>
+            <p class="text-muted text-sm">Lycée Alpha Yaya – Guinee Conakry</p>
+            <p class="text-muted text-xs mt-2 leading-relaxed">Obtenu avec mention Bien. Spécialité Anglais et Informatique.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="relative flex flex-col md:flex-row md:justify-end mb-12 md:pr-8 pl-14 md:pl-0 md:w-1/2">
+          <div class="absolute left-0 md:left-auto md:right-0 top-1 w-8 h-8 rounded-full bg-accent/30 border border-accent flex items-center justify-center text-accent text-sm md:translate-x-4">
+            <i class="fas fa-laptop-code text-xs"></i>
+          </div>
+          <div class="bg-ink rounded-2xl p-6 border border-white/5 max-w-sm w-full">
+            <span class="text-accent text-xs font-medium tracking-wide">2023</span>
+            <h3 class="text-cream font-semibold mt-1">Formation en ligne – Responsive Design</h3>
+            
+    <p class="text-muted text-xs mt-2 leading-relaxed">Initiation au design responsive, Flexbox, Grid et accessibilité web.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience" class="py-24 bg-ink">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <p class="text-accent text-sm tracking-widest uppercase mb-3"><span class="accent-line"></span>Mon vécu</p>
+        <h2 class="font-display text-4xl text-cream">Expériences professionnelles</h2>
+      </div>
+
+      <div class="space-y-6 reveal">
+
+        <!-- Exp 1 -->
+        <div class="group bg-charcoal rounded-2xl p-8 border border-white/5 hover:border-accent/30 transition">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-cream font-semibold text-lg group-hover:text-accent transition">Développeur Frontend Stagiaire</h3>
+              <p class="text-muted text-sm">IT Solutions – Dakar, Sénégal</p>
+            </div>
+            <span class="shrink-0 text-xs font-medium text-accent bg-accent/10 px-3 py-1 rounded-full h-fit">Janv 2025 – Présent</span>
+          </div>
+          <ul class="text-muted text-sm space-y-2">
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-accent text-xs mt-1"></i> Intégration de maquettes Figma en HTML/CSS/Tailwind</li>
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-accent text-xs mt-1"></i> Développement de composants JavaScript réutilisables</li>
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-accent text-xs mt-1"></i> Collaboration avec l'équipe backend via Git</li>
+          </ul>
+        </div>
+
+        <!-- Exp 2 -->
+        <div class="group bg-charcoal rounded-2xl p-8 border border-white/5 hover:border-accent/30 transition">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-cream font-semibold text-lg group-hover:text-accent transition">Freelance Web Designer</h3>
+              <p class="text-muted text-sm">Projets personnels – En ligne</p>
+            </div>
+            <span class="shrink-0 text-xs font-medium text-accent bg-accent/10 px-3 py-1 rounded-full h-fit">2023 – 2024</span>
+          </div>
+          <ul class="text-muted text-sm space-y-2">
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-accent text-xs mt-1"></i> Création de sites vitrines pour des petites entreprises locales</li>
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-accent text-xs mt-1"></i> Optimisation pour mobile et performances web</li>
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-accent text-xs mt-1"></i> Gestion client de A à Z : brief, conception, livraison</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== COMPETENCES ===================== -->
+  <section id="skills" class="py-24 bg-charcoal">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <p class="text-accent text-sm tracking-widest uppercase mb-3"><span class="accent-line"></span>Ce que je sais faire</p>
+        <h2 class="font-display text-4xl text-cream">Compétences</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-16 reveal">
+
+        <!-- Barres de compétences -->
+        <div class="space-y-6">
+          <h3 class="text-cream font-semibold mb-6">Technologies</h3>
+
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-cream">HTML5</span><span class="text-accent">90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-cream">Tailwind CSS</span><span class="text-accent">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-cream">JavaScript</span><span class="text-accent">65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-cream">Git et GitHub</span><span class="text-accent">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2"><span class="text-cream">Responsive Design</span><span class="text-accent">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+        </div>
+
+        <!-- Badges soft skills -->
+        <div>
+          <h3 class="text-cream font-semibold mb-6">Outils et Soft Skills</h3>
+          <div class="flex flex-wrap gap-3 mb-10">
+            <span class="bg-ink border border-white/10 text-muted text-sm px-4 py-2 rounded-full hover:border-accent hover:text-accent transition">VS Code</span>
+            <span class="bg-ink border border-white/10 text-muted text-sm px-4 py-2 rounded-full hover:border-accent hover:text-accent transition">Figma</span>
+            <span class="bg-ink border border-white/10 text-muted text-sm px-4 py-2 rounded-full hover:border-accent hover:text-accent transition">Chrome DevTools</span>
+            <span class="bg-ink border border-white/10 text-muted text-sm px-4 py-2 rounded-full hover:border-accent hover:text-accent transition">GitHub Pages</span>
+            <span class="bg-ink border border-white/10 text-muted text-sm px-4 py-2 rounded-full hover:border-accent hover:text-accent transition">Netlify</span>
+            <span class="bg-ink border border-white/10 text-muted text-sm px-4 py-2 rounded-full hover:border-accent hover:text-accent transition">Créativité</span>
+            <span class="bg-ink border border-white/10 text-muted text-sm px-4 py-2 rounded-full hover:border-accent hover:text-accent transition">Autonomie</span>
+            <span class="bg-ink border border-white/10 text-muted text-sm px-4 py-2 rounded-full hover:border-accent hover:text-accent transition">Communication</span>
+          </div>
+
+          <!-- Langues -->
+          <h3 class="text-cream font-semibold mb-4">Langues</h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🇸🇳</span>
+              <div class="flex-1">
+                <div class="flex justify-between text-sm mb-1"><span class="text-cream">Wolof / Français</span><span class="text-accent">Natif</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="100"></div></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🇬🇧</span>
+              <div class="flex-1">
+                <div class="flex justify-between text-sm mb-1"><span class="text-cream">Anglais</span><span class="text-accent">Intermédiaire</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="55"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== PROJETS ===================== -->
+  <section id="projects" class="py-24 bg-ink">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <p class="text-accent text-sm tracking-widest uppercase mb-3"><span class="accent-line"></span>Ce que j'ai créé</p>
+        <h2 class="font-display text-4xl text-cream">Mes projets</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+
+        <!-- Projet 1 -->
+        <div class="project-card bg-charcoal rounded-2xl overflow-hidden border border-white/5">
+          <div class="h-48 bg-gradient-to-br from-blue-900 to-yellow-900/30 flex items-center justify-center">
+            <i class="fas fa-store text-5xl text-accent/60"></i>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-medium text-accent bg-accent/10 px-2 py-0.5 rounded">HTML</span>
+              <span class="text-[10px] font-medium text-accent bg-accent/10 px-2 py-0.5 rounded">Tailwind</span>
+            </div>
+            <h3 class="text-cream font-semibold text-lg mb-2">Boutique en ligne locale</h3>
+            <p class="text-muted text-sm leading-relaxed mb-4">Site vitrine responsive pour une boutique de vêtements à Dakar. Design moderne, navigation fluide et catalogue produits.</p>
+            <div class="flex gap-3">
+              <a href="#" class="text-accent text-sm hover:underline flex items-center gap-1">
+                <i class="fab fa-github text-xs"></i> Code
+              </a>
+              <a href="#" class="text-accent text-sm hover:underline flex items-center gap-1">
+                <i class="fas fa-external-link-alt text-xs"></i> Démo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projet 2 -->
+        <div class="project-card bg-charcoal rounded-2xl overflow-hidden border border-white/5">
+          <div class="h-48 bg-gradient-to-br from-purple-900 to-pink-900/40 flex items-center justify-center">
+            <i class="fas fa-tasks text-5xl text-purple-300/60"></i>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-medium text-accent bg-accent/10 px-2 py-0.5 rounded">JavaScript</span>
+              <span class="text-[10px] font-medium text-accent bg-accent/10 px-2 py-0.5 rounded">CSS</span>
+            </div>
+            <h3 class="text-cream font-semibold text-lg mb-2">To-Do App interactive</h3>
+            <p class="text-muted text-sm leading-relaxed mb-4">Application de gestion de tâches avec ajout, suppression et stockage local. Interface claire et animations CSS.</p>
+            <div class="flex gap-3">
+              <a href="#" class="text-accent text-sm hover:underline flex items-center gap-1">
+                <i class="fab fa-github text-xs"></i> Code
+              </a>
+              <a href="#" class="text-accent text-sm hover:underline flex items-center gap-1">
+                <i class="fas fa-external-link-alt text-xs"></i> Démo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projet 3 -->
+        <div class="project-card bg-charcoal rounded-2xl overflow-hidden border border-white/5">
+          <div class="h-48 bg-gradient-to-br from-emerald-900 to-teal-900/40 flex items-center justify-center">
+            <i class="fas fa-utensils text-5xl text-emerald-300/60"></i>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-medium text-accent bg-accent/10 px-2 py-0.5 rounded">HTML</span>
+              <span class="text-[10px] font-medium text-accent bg-accent/10 px-2 py-0.5 rounded">Tailwind</span>
+              <span class="text-[10px] font-medium text-accent bg-accent/10 px-2 py-0.5 rounded">JS</span>
+            </div>
+            <h3 class="text-cream font-semibold text-lg mb-2">Site restaurant Teranga</h3>
+            <p class="text-muted text-sm leading-relaxed mb-4">Page de présentation pour un restaurant sénégalais. Menu interactif, galerie photos et formulaire de réservation.</p>
+            <div class="flex gap-3">
+              <a href="#" class="text-accent text-sm hover:underline flex items-center gap-1">
+                <i class="fab fa-github text-xs"></i> Code
+              </a>
+              <a href="#" class="text-accent text-sm hover:underline flex items-center gap-1">
+                <i class="fas fa-external-link-alt text-xs"></i> Démo
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="py-24 bg-charcoal">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <p class="text-accent text-sm tracking-widest uppercase mb-3"><span class="accent-line"></span>Parlons-nous</p>
+        <h2 class="font-display text-4xl text-cream mb-4">Me contacter</h2>
+        <p class="text-muted max-w-lg mx-auto">Une idée de projet ? Une opportunité ? N'hésitez pas à m'écrire, je réponds dans les 24h.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-12 reveal">
+
+        <!-- Infos contact -->
+        <div class="space-y-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div>
+              <p class="text-muted text-xs uppercase tracking-wide">Email</p>
+              <a href="mailto:yba824423@email.com" class="text-cream hover:text-accent transition">yba824423@email.com</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div>
+              <p class="text-muted text-xs uppercase tracking-wide">Téléphone</p>
+              <a href="tel:+221771234567" class="text-cream hover:text-accent transition">+221 78 866 03 50</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <p class="text-muted text-xs uppercase tracking-wide">Localisation</p>
+              <p class="text-cream"> HLM GRAND YOFF Dakar,</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="space-y-4">
+          <div>
+            <label class="text-muted text-xs uppercase tracking-wide block mb-2">Nom complet</label>
+            <input type="text" placeholder="Jean Dupont" class="w-full bg-ink border border-white/10 text-cream text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-accent transition placeholder:text-muted/50" />
+          </div>
+          <div>
+            <label class="text-muted text-xs uppercase tracking-wide block mb-2">Email</label>
+            <input type="email" placeholder="jean@exemple.com" class="w-full bg-ink border border-white/10 text-cream text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-accent transition placeholder:text-muted/50" />
+          </div>
+          <div>
+            <label class="text-muted text-xs uppercase tracking-wide block mb-2">Message</label>
+            <textarea rows="4" placeholder="Votre message..." class="w-full bg-ink border border-white/10 text-cream text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-accent transition placeholder:text-muted/50 resize-none"></textarea>
+          </div>
+          <button onclick="sendMessage()" class="w-full bg-accent text-charcoal font-semibold py-3 rounded-xl hover:brightness-110 transition text-sm">
+            Envoyer le message <i class="fas fa-paper-plane ml-2"></i>
+          </button>
+          <p id="msg-confirm" class="text-center text-accent text-sm hidden">Message envoyé ! Merci.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-charcoal border-t border-white/5 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <p class="font-display text-lg text-cream">
+        <span class="text-accent">&lt;</span>Bah<span class="text-accent">/&gt;</span>
+      </p>
+
+      <!-- Réseaux sociaux -->
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/Fulany50" target="_blank" class="w-10 h-10 rounded-full bg-ink border border-white/10 flex items-center justify-center text-muted hover:text-accent hover:border-accent transition">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="mailto:yba824423@gmail.com" class="w-10 h-10 rounded-full bg-ink border border-white/10 flex items-center justify-center text-muted hover:text-accent hover:border-accent transition">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+
+      <p class="text-muted text-xs">© 2026 Bah — Tous droits réservés</p>
+    </div>
+  </footer>
+
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // ---- Navbar : fond sombre au scroll ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('bg-charcoal/95', 'backdrop-blur-md', 'shadow-xl');
+      } else {
+        navbar.classList.remove('bg-charcoal/95', 'backdrop-blur-md', 'shadow-xl');
+      }
+    });
+
+    // ---- Menu burger mobile ----
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    burger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMenu() { mobileMenu.classList.remove('open'); }
+
+    // ---- Reveal sections au scroll ----
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Animer les barres de compétences
+          entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width + '%';
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ---- Formulaire de contact ----
+    function sendMessage() {
+      const confirm = document.getElementById('msg-confirm');
+      confirm.classList.remove('hidden');
+      setTimeout(() => confirm.classList.add('hidden'), 4000);
+    }
+  </script>
+
+</body>
+</html>
